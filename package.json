@@ -1,0 +1,21 @@
+{
+  "name": "pi-codex-image",
+  "version": "0.1.0",
+  "description": "Generate and edit images in Pi with your existing Codex subscription login",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:outmost9271/pi-codex-image",
+  "keywords": ["pi-package", "codex", "image-generation"],
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  },
+  "engines": { "node": ">=22.19.0" },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "scripts": { "test": "node --test test/*.test.ts" }
+}
