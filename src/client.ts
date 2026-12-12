@@ -119,7 +119,7 @@ export async function requestImage(body: ReturnType<typeof requestBody>, auth: C
     headers: {
       "Content-Type": "application/json", Accept: "application/json",
       Authorization: `Bearer ${auth.token}`, "ChatGPT-Account-Id": auth.account,
-      originator: "pi", "User-Agent": "pi-codex-image/0.2.0", "x-codex-image-turn-id": randomUUID(),
+      originator: "pi", "User-Agent": "pi-codex-image/0.2.1", "x-codex-image-turn-id": randomUUID(),
     },
     body: JSON.stringify(body),
   }).catch(() => {

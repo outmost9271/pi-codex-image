@@ -22,7 +22,7 @@ export default function mockHost(pi: ExtensionAPI) {
         if (!turn) {
           const tool = body.tools.find((item: any) => item.function?.name === "codex_image");
           log({ type: "load", tool: tool?.function.name, max: tool?.function.parameters.properties.images.maxItems,
-            skills: pi.getCommands().map(c => c.name).filter(name => ["skill:imagegen", "skill:codex_image_gen"].includes(name)),
+            skills: pi.getCommands().filter(c => c.source === "skill").map(c => c.name),
             expanded: JSON.stringify(body.messages).includes("Each call uses the `/login openai-codex` subscription"),
             active: pi.getActiveTools().includes("codex_image") });
         }

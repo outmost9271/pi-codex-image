@@ -1,5 +1,5 @@
 ---
-name: codex_image_gen
+name: codex-image-gen
 description: Use the codex_image tool to generate or edit PNG images through a ChatGPT Codex subscription, including edits with local references.
 ---
 

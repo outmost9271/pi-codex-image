@@ -47,13 +47,13 @@ async function sandbox(t: TestContext) {
 
 test("Pi loads the package and skill; a non-Codex model generates, edits and handles errors offline", { skip: !pi }, async t => {
   const { cwd, data, token, args, env } = await sandbox(t);
-  const run = spawnSync(pi!, [...args, "--mode", "json", "--print", "/skill:codex_image_gen offline"], {
+  const run = spawnSync(pi!, [...args, "--mode", "json", "--print", "/skill:codex-image-gen offline"], {
     cwd, env, encoding: "utf8", timeout: 35000, maxBuffer: 8 * 1024 * 1024,
   });
   assert.ok(!run.stdout.includes(token) && !run.stderr.includes(token));
   assert.equal(run.status, 0, `${run.error ?? ""} ${run.stderr} ${run.stdout.slice(-800)}`);
   const logs = (await readFile(join(cwd, "calls.jsonl"), "utf8")).trim().split("\n").map(s => JSON.parse(s));
-  assert.deepEqual(logs[0], { type: "load", tool: "codex_image", max: 16, skills: ["skill:codex_image_gen"], expanded: true, active: true });
+  assert.deepEqual(logs[0], { type: "load", tool: "codex_image", max: 16, skills: ["skill:codex-image-gen"], expanded: true, active: true });
   const events = run.stdout.trim().split("\n").map(s => JSON.parse(s));
   const results = events.filter(e => e.type === "tool_execution_end").map(e => e.result);
   assert.deepEqual(logs.slice(1).map(e => e.endpoint), ["generations", "edits", "edits"], JSON.stringify(results.map(r => r.content[0])));
@@ -100,6 +100,7 @@ for (const [mode, width] of [["regular", 96], ["fullscreen", 38]] as const) {
     const [exit] = await once(proc, "exit");
     const output = stripVTControlCharacters(raw);
     assert.equal(exit, 0, output.slice(-1200));
+    assert.doesNotMatch(output, /\[Skill warnings\]|name contains invalid characters/i);
     assert.ok(expanded && done, output.slice(-1200));
     const ticks = new Set(output.match(/Generating image\s+00:0[01]\.\d/g));
     assert.ok(ticks.size >= 6, `Expected live clock updates, got ${[...ticks]}`);

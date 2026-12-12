@@ -1,11 +1,11 @@
 # pi-codex-image
 
-一个 Pi 原生工具 `codex_image`，使用现有 `openai-codex` 订阅登录生成或编辑 PNG。无需单独运行 Codex CLI、启用 `codemode` 或切换聊天模型。随包提供简短的 `codex_image_gen` 技能，工具也可以独立使用。
+一个 Pi 原生工具 `codex_image`，使用现有 `openai-codex` 订阅登录生成或编辑 PNG。无需单独运行 Codex CLI、启用 `codemode` 或切换聊天模型。随包提供简短的 `codex-image-gen` 技能，工具也可以独立使用。
 
 ## 安装
 
 ```sh
-pi install git:github.com/outmost9271/pi-codex-image@v0.2.0
+pi install git:github.com/outmost9271/pi-codex-image@v0.2.1
 ```
 
 已运行的 Pi 请执行 `/reload`。如果尚未登录，运行 `/login openai-codex`，选择账户登录。`openai` 的套餐共享登录和平台 API 密钥不是这里使用的凭据。已在 Pi 1.10.0 上测试；插件直接加载 TypeScript，无构建步骤和额外运行时依赖。
@@ -13,12 +13,12 @@ pi install git:github.com/outmost9271/pi-codex-image@v0.2.0
 可直接向 Pi 描述任务，或显式使用技能：
 
 ```text
-/skill:codex_image_gen 生成一张横版海报，保存到 assets/poster.png
+/skill:codex-image-gen 生成一张横版海报，保存到 assets/poster.png
 ```
 
-Pi 1.10.0 会对技能名中的下划线给出命名警告，仍会加载技能并展开上述命令。原生工具名仍为 `codex_image`。
+技能名使用连字符，原生工具名仍为 `codex_image`。
 
-卸载：`pi remove git:github.com/outmost9271/pi-codex-image@v0.2.0`，然后 `/reload`。
+卸载：`pi remove git:github.com/outmost9271/pi-codex-image@v0.2.1`，然后 `/reload`。
 
 ## 终端显示
 

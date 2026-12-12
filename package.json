@@ -1,6 +1,6 @@
 {
   "name": "pi-codex-image",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Generate and edit images in Pi with your existing Codex subscription login",
   "type": "module",
   "license": "MIT",
