@@ -76,7 +76,7 @@ test("do not log sensitive error payloads or retry charged requests", async t =>
   mock.mock.mockImplementation(async () => { throw new Error("secret"); });
   await assert.rejects(requestImage(body, auth, stop), e => !String(e).includes("secret"));
   mock.mock.mockImplementation(async () => new Response("not-json"));
-  await assert.rejects(requestImage(body, auth, stop), /无效/);
+  await assert.rejects(requestImage(body, auth, stop), /Invalid/);
   const controller = new AbortController();
   controller.abort();
   await assert.rejects(requestImage(body, auth, controller.signal), { name: "AbortError" });
@@ -106,8 +106,8 @@ test("output is local, unique, never clobbers existing files or escapes via a sy
   await writeFile(path, "race");
   await assert.rejects(publishPng(dir, path, Buffer.from(png, "base64"), stop));
   assert.equal(await readFile(path, "utf8"), "race");
-  await assert.rejects(prepareOutput(cwd, path), /已存在/);
+  await assert.rejects(prepareOutput(cwd, path), /already exists/);
   assert.deepEqual(await readdir(dir), ["file.png"]);
   await symlink(tmpdir(), join(cwd, "escape"), "dir");
-  await assert.rejects(prepareOutput(cwd, join(cwd, "escape", "x.png")), /符号链接/);
+  await assert.rejects(prepareOutput(cwd, join(cwd, "escape", "x.png")), /symlink/);
 });

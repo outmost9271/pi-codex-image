@@ -22,7 +22,9 @@ export default function mockHost(pi: ExtensionAPI) {
         if (!turn) {
           const tool = body.tools.find((item: any) => item.function?.name === "codex_image");
           log({ type: "load", tool: tool?.function.name, max: tool?.function.parameters.properties.images.maxItems,
-            skill: pi.getCommands().some(c => c.name === "skill:imagegen"), active: pi.getActiveTools().includes("codex_image") });
+            skills: pi.getCommands().map(c => c.name).filter(name => ["skill:imagegen", "skill:codex_image_gen"].includes(name)),
+            expanded: JSON.stringify(body.messages).includes("Each call uses the `/login openai-codex` subscription"),
+            active: pi.getActiveTools().includes("codex_image") });
         }
         const args = actions[turn++];
         const delta = args ? { role: "assistant", tool_calls: [{ index: 0, id: `call_${turn}`, type: "function",
@@ -32,6 +34,9 @@ export default function mockHost(pi: ExtensionAPI) {
         return new Response(data + "data: [DONE]\n\n", { headers: { "Content-Type": "text/event-stream" } });
       }
       if (!/^https:\/\/chatgpt\.com\/backend-api\/codex\/images\/(generations|edits)$/.test(url)) throw new Error("Unexpected request");
+      if (process.env.TEST_TUI && body.prompt === "generate") {
+        await new Promise(resolve => setTimeout(resolve, 1650));
+      }
       const headers = new Headers(init?.headers);
       const image = readFileSync("ref.png").toString("base64");
       log({ type: "request", endpoint: url.split("/").at(-1), accountOk: headers.get("chatgpt-account-id") === "fixture",

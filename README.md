@@ -1,11 +1,11 @@
 # pi-codex-image
 
-一个 Pi 原生工具 `codex_image`，使用现有 `openai-codex` 订阅登录生成或编辑 PNG。无需单独运行 Codex CLI、启用 `codemode` 或切换聊天模型。随包提供简短的 `imagegen` 技能，工具也可以独立使用。
+一个 Pi 原生工具 `codex_image`，使用现有 `openai-codex` 订阅登录生成或编辑 PNG。无需单独运行 Codex CLI、启用 `codemode` 或切换聊天模型。随包提供简短的 `codex_image_gen` 技能，工具也可以独立使用。
 
 ## 安装
 
 ```sh
-pi install git:github.com/outmost9271/pi-codex-image@v0.1.0
+pi install git:github.com/outmost9271/pi-codex-image@v0.2.0
 ```
 
 已运行的 Pi 请执行 `/reload`。如果尚未登录，运行 `/login openai-codex`，选择账户登录。`openai` 的套餐共享登录和平台 API 密钥不是这里使用的凭据。已在 Pi 1.10.0 上测试；插件直接加载 TypeScript，无构建步骤和额外运行时依赖。
@@ -13,10 +13,16 @@ pi install git:github.com/outmost9271/pi-codex-image@v0.1.0
 可直接向 Pi 描述任务，或显式使用技能：
 
 ```text
-/skill:imagegen 生成一张横版海报，保存到 assets/poster.png
+/skill:codex_image_gen 生成一张横版海报，保存到 assets/poster.png
 ```
 
-卸载：`pi remove git:github.com/outmost9271/pi-codex-image@v0.1.0`，然后 `/reload`。
+Pi 1.10.0 会对技能名中的下划线给出命名警告，仍会加载技能并展开上述命令。原生工具名仍为 `codex_image`。
+
+卸载：`pi remove git:github.com/outmost9271/pi-codex-image@v0.2.0`，然后 `/reload`。
+
+## 终端显示
+
+工具界面使用英文。准备、登录检查、生成或编辑、保存各阶段共享一个实时计时器，每 0.1 秒只刷新正在执行的工具行。结束后固定显示耗时、相对路径和实际输出参数。点击工具行或使用 Pi 的展开键（默认 `Ctrl+O`）查看指令、完整路径、模型和用量。
 
 ## 工具调用
 
@@ -49,7 +55,7 @@ pi install git:github.com/outmost9271/pi-codex-image@v0.1.0
 
 ## 开发与离线测试
 
-Node.js 22.19 以上，单元测试只使用内置模块。设置 `PI_BIN` 为 Pi 可执行文件绝对路径后，额外运行隔离的真实宿主测试，使用模拟模型、伪造凭据和本地响应，不使用个人登录或订阅额度。
+Node.js 22.19 以上，单元测试只使用内置模块。设置 `PI_BIN` 为 Pi 可执行文件绝对路径后，额外运行隔离的真实宿主测试，使用模拟模型、伪造凭据和本地响应，不使用个人登录或订阅额度。Linux 上还会通过 `script`（util-linux）测试普通和全屏终端的实时刷新。
 
 ```sh
 node --test test/*.test.ts

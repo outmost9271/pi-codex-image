@@ -5,11 +5,11 @@ export type Credentials = { token: string; account: string };
 
 // Resolve on each call: Pi owns token refresh, logout and workspace selection.
 export async function resolveCodexAuth(registry: AuthLookup, signal?: AbortSignal): Promise<Credentials> {
-  const login = "请先使用 /login openai-codex 登录 ChatGPT 订阅。";
+  const login = "Sign in with /login openai-codex.";
   signal?.throwIfAborted();
   // Pi owns the refresh operation, but a cancelled tool needn't wait for it.
   const lookup = registry.getProviderAuth("openai-codex").catch(() => {
-    throw new Error(`Codex 凭据解析或刷新失败。${login}`);
+    throw new Error(`Codex sign-in or refresh failed. ${login}`);
   });
   const resolved = await new Promise<Awaited<typeof lookup>>((resolve, reject) => {
     const abort = () => reject(signal?.reason);
@@ -29,7 +29,7 @@ export async function resolveCodexAuth(registry: AuthLookup, signal?: AbortSigna
     } catch { /* Report an actionable error without exposing the token. */ }
   }
   if (typeof account !== "string" || !/^[\w-]{1,128}$/.test(account)) {
-    throw new Error(`缺少 Codex 账户信息。${login}`);
+    throw new Error(`Missing Codex account information. ${login}`);
   }
   return { token, account };
 }
